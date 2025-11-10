@@ -1,0 +1,156 @@
+{
+  "name": "pic processor",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "jsonExample",
+        "jsonExample": "{\n  \"message\": \"\",\n  \"id\": \"\"\n}"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -496,
+        0
+      ],
+      "id": "0507b6a2-fc47-41ba-85cf-28e2df10d7b1",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -320,
+        0
+      ],
+      "id": "32a8f333-18ac-4107-a28f-f22c7ae45615",
+      "name": "Get a file",
+      "webhookId": "ebb9ac49-dcb6-444e-8aa4-5dd0fb471bc8",
+      "credentials": {
+        "telegramApi": {
+          "id": "XJWOB1kPJt3ZFUnV",
+          "name": "sportchishop admin bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=here is the document you need too pull data from  ",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "you are an intelligent bot that is fantastic at pulling out json data from text and documents and makes it readable for us"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        352,
+        0
+      ],
+      "id": "e6f7a409-d371-40b1-b6cf-f64bdc5b92da",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "openrouter/sonoma-dusk-alpha",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        352,
+        144
+      ],
+      "id": "3c377267-1816-4f3a-badf-75e59aa812a2",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "FrWFSgZA1rfB55w9",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "composite",
+        "dataPropertyNameComposite": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        0
+      ],
+      "id": "18478370-588a-46a0-8356-1b5f3c4d0094",
+      "name": "Edit Image"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Edit Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Image": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "message": "متن این عکس رو استخراج کن",
+          "id": "AgACAgQAAxkBAANSaMcbW8UZ4YnBfNeRzTAKAAGBx298AAImyzEbD_c5Uq3CqiaARdWpAQADAgADcwADNgQ"
+        }
+      }
+    ]
+  },
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

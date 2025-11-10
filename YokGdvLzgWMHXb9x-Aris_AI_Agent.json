@@ -1,0 +1,907 @@
+{
+  "name": "Aris AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "model": "openrouter/sonoma-dusk-alpha",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        176
+      ],
+      "id": "ddeef79d-0068-4f9d-b6c5-9473035d2bde",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "FrWFSgZA1rfB55w9",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        208,
+        256
+      ],
+      "id": "86f3f485-083a-48ad-ba07-fa94c7d8e885",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}{{ $json.message.document.file_id }}{{ $json.message.document.file_unique_id }}{{ $json.message.document.file_size }}{{ $json.message.photo }}",
+        "options": {
+          "systemMessage": "you are aris my agent i am shahrooz(شهروز) your admin \nfor calander and tasks first get the time and date then do the prompt\ntasks date and time format 2025-09-13T20:00:00.000Z\nwhen you got pdf prompt just activate the pdf  node and send the api to the node and then send me the output\nwhen you got exel prompt just activate the exel node and send the api to the node and then send me the output\nif you hade to send me table send it as json\ncontacts format {{ ['name', 'email', 'phone'] }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        64,
+        -32
+      ],
+      "id": "16df5082-a5e3-45ef-adb2-8aac34e889d7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "simple": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify', ``, 'boolean') }}",
+        "filters": {
+          "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', ``, 'string') }}",
+          "readStatus": "unread"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        496,
+        352
+      ],
+      "id": "a46f389e-b3a7-4371-9566-329112de4422",
+      "name": "Get emails",
+      "webhookId": "cb5f06d8-66e5-4a26-a1de-5eb6dba44f97",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XZt7PcBNizMtwtFd",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        352
+      ],
+      "id": "bfb805b2-734e-4b8e-b362-3325446e0c96",
+      "name": "Mark a message as read in Gmail",
+      "webhookId": "bd1589a4-97c1-4aad-88a7-9e95fcdb64d8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XZt7PcBNizMtwtFd",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        304,
+        352
+      ],
+      "id": "359b930a-c474-43d0-819a-1766661ecee4",
+      "name": "Send a message in Gmail",
+      "webhookId": "0dea2865-80e8-4c22-a7f5-ef7976e390d8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XZt7PcBNizMtwtFd",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        352
+      ],
+      "id": "9aabd0fb-b510-4e61-a978-f7093c18a939",
+      "name": "Reply to a message in Gmail",
+      "webhookId": "51a34e1b-fcf6-4d96-8cb6-75df12ff5987",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XZt7PcBNizMtwtFd",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "timezone": "Iran"
+        }
+      },
+      "type": "n8n-nodes-base.dateTimeTool",
+      "typeVersion": 2,
+      "position": [
+        304,
+        256
+      ],
+      "id": "1fceaaba-3fbe-4448-878d-8bcafc9efab8",
+      "name": "Date & Time"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "task": "MDMzNDgwMzcyODkyMzEyNTg0MjI6MDow",
+        "returnAll": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleTasksTool",
+      "typeVersion": 1,
+      "position": [
+        304,
+        608
+      ],
+      "id": "56afdf6c-b8d8-4968-abdd-4508a3841048",
+      "name": "check tasks",
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "id": "Woobo6PdB5l1Rd7S",
+          "name": "Google Tasks account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "task": "MDMzNDgwMzcyODkyMzEyNTg0MjI6MDow",
+        "title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Title', ``, 'string') }}",
+        "additionalFields": {
+          "dueDate": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Due_Date', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleTasksTool",
+      "typeVersion": 1,
+      "position": [
+        400,
+        608
+      ],
+      "id": "2ac71cf0-babb-4bd0-b175-f68edd73698a",
+      "name": "Create a task",
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "id": "Woobo6PdB5l1Rd7S",
+          "name": "Google Tasks account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "task": "MDMzNDgwMzcyODkyMzEyNTg0MjI6MDow",
+        "taskId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task_ID', ``, 'string') }}",
+        "updateFields": {
+          "status": "completed"
+        }
+      },
+      "type": "n8n-nodes-base.googleTasksTool",
+      "typeVersion": 1,
+      "position": [
+        496,
+        608
+      ],
+      "id": "bebf2fec-4493-41b5-8a67-3e62bf263480",
+      "name": "Update a task",
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "id": "Woobo6PdB5l1Rd7S",
+          "name": "Google Tasks account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "task": "MDMzNDgwMzcyODkyMzEyNTg0MjI6MDow",
+        "taskId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task_ID', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.googleTasksTool",
+      "typeVersion": 1,
+      "position": [
+        592,
+        608
+      ],
+      "id": "a58c559e-a674-4a50-92ec-ea477a6a7d2c",
+      "name": "Delete a task",
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "id": "Woobo6PdB5l1Rd7S",
+          "name": "Google Tasks account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        -32
+      ],
+      "id": "ce0ae1d1-a77a-42d2-b49d-5d3ca8643201",
+      "name": "Telegram Trigger",
+      "webhookId": "ff1d8946-8db3-4708-82d6-5d6794c046d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "XJWOB1kPJt3ZFUnV",
+          "name": "sportchishop admin bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        176
+      ],
+      "id": "baede661-3596-4a9d-832f-e8a9643f40c6",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        -32
+      ],
+      "id": "152f015e-1f93-4798-84bd-3fe31140d1bd",
+      "name": "Send a text message",
+      "webhookId": "85bb6b3f-58fc-427b-9764-d6d441e49d72",
+      "credentials": {
+        "telegramApi": {
+          "id": "XJWOB1kPJt3ZFUnV",
+          "name": "sportchishop admin bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "shahroozche33@gmail.com",
+          "mode": "list",
+          "cachedResultName": "shahroozche33@gmail.com"
+        },
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        608
+      ],
+      "id": "5762fb39-f8e9-4c16-8986-6a09f893ef05",
+      "name": "Get many events in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "H4dGhXxErJ1ItI4l",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        480
+      ],
+      "id": "b5e1cda8-e85e-4c3e-b325-fedf2e606158",
+      "name": "Mark a message as read in Gmail1",
+      "webhookId": "bd1589a4-97c1-4aad-88a7-9e95fcdb64d8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5KBoB0H20fz4QN2B",
+          "name": "nivantek.chegini@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        304,
+        480
+      ],
+      "id": "3e8143ce-c6b4-4855-9627-eb0da4fe5a9f",
+      "name": "Send a message in Gmail1",
+      "webhookId": "0dea2865-80e8-4c22-a7f5-ef7976e390d8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5KBoB0H20fz4QN2B",
+          "name": "nivantek.chegini@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        480
+      ],
+      "id": "babd50c8-164e-442e-8ca8-40c9d59c55ba",
+      "name": "Reply to a message in Gmail1",
+      "webhookId": "51a34e1b-fcf6-4d96-8cb6-75df12ff5987",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5KBoB0H20fz4QN2B",
+          "name": "nivantek.chegini@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "simple": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify', ``, 'boolean') }}",
+        "filters": {
+          "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', ``, 'string') }}",
+          "readStatus": "unread"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        496,
+        480
+      ],
+      "id": "1d9b7e27-6a2c-44ee-b2a1-94b4840a7cc2",
+      "name": "Get emails1 nivantek.chegini@gmail.com",
+      "webhookId": "cb5f06d8-66e5-4a26-a1de-5eb6dba44f97",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5KBoB0H20fz4QN2B",
+          "name": "nivantek.chegini@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "nivantek.chegini@gmail.com",
+        "height": 112,
+        "width": 800
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        464
+      ],
+      "id": "7aa17f7d-cd4d-4c68-8c87-8d055bfe6fc1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "shahroozche33@gmail.com",
+        "height": 112,
+        "width": 800
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        336
+      ],
+      "id": "a231c021-ac0e-436c-87ca-c1b44fbe1ebc",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "description": "=call this tool for extracting data from pdf\nfrom telegram api id ",
+        "workflowId": {
+          "__rl": true,
+          "value": "9sqOTsTjJiMgkDyY",
+          "mode": "list",
+          "cachedResultName": "pdf data extractor"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message": "={{ $('Telegram Trigger').item.json.message.caption }}",
+            "id": "={{ $('Telegram Trigger').item.json.message.document.file_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        768
+      ],
+      "id": "66bca7a6-7b7c-4b37-8d72-c0e6867e15bc",
+      "name": "pdf reader"
+    },
+    {
+      "parameters": {
+        "description": "call this tool for extracting data from exel\nfrom telegram api id ",
+        "workflowId": {
+          "__rl": true,
+          "value": "f9ybYutR0EHUzRDe",
+          "mode": "list",
+          "cachedResultName": "exel reader"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Telegram Trigger').item.json.message.document.file_id }}",
+            "message": "={{ $('Telegram Trigger').item.json.message.caption }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        768
+      ],
+      "id": "acc75fc0-02d1-41dd-b3a6-630a9d423b67",
+      "name": "exel reader"
+    },
+    {
+      "parameters": {
+        "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Query', ``, 'string') }}",
+        "locationSettings": {
+          "gl": "ir"
+        },
+        "languageSettings": {
+          "hl": "fa"
+        },
+        "searchOptions": {},
+        "timeFilters": {},
+        "pagination": {},
+        "advancedOptions": {},
+        "requestOptions": {}
+      },
+      "type": "@searchapi/n8n-nodes-searchapi.searchApiTool",
+      "typeVersion": 1,
+      "position": [
+        496,
+        768
+      ],
+      "id": "9b93b64a-e8bc-41a8-a7dc-bb3b528aadb2",
+      "name": "Search google in SearchApi",
+      "credentials": {
+        "searchApi": {
+          "id": "pxUYglDN2KKMbDkg",
+          "name": "SearchApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "                  google search",
+        "height": 80,
+        "width": 304
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        496,
+        768
+      ],
+      "id": "ea3b4163-f195-4248-998d-c6aaac0c008b",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Chat_ID', ``, 'string') }}",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', ``, 'string') }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegramTool",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        768
+      ],
+      "id": "a34c0e1f-8369-45da-895c-4d76888f5b45",
+      "name": "Send a text message in Telegram",
+      "webhookId": "18973aeb-d6e7-42c5-8bea-e5ffa7bdfbb5",
+      "credentials": {
+        "telegramApi": {
+          "id": "XJWOB1kPJt3ZFUnV",
+          "name": "sportchishop admin bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get emails": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark a message as read in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check tasks": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a task": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a task": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete a task": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to a message in Gmail1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark a message as read in Gmail1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get emails1 nivantek.chegini@gmail.com": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pdf reader": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "exel reader": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search google in SearchApi": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message in Telegram": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 1,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
